@@ -1,0 +1,30 @@
+python3 uds27_seed_sampler_same_session.py \
+  --channel can0 \
+  --count 20 \
+  --delay 0.2 \
+  --timeout 1.0 \
+  --response-pending-timeout 5.0 \
+  --tester-present-interval 2.0 \
+  --show-process
+
+
+python3 uds27_first_seed_cross_session_sampler.py \
+  --channel can0 \
+  --count 20 \
+  --inter-session-delay 0.5 \
+  --post-session-delay 0.05 \
+  --post-exit-session-delay 0.05 \
+  --retry-on-nrc37 \
+  --nrc37-wait 2.0 \
+  --nrc37-max-retries 3 \
+  --nrc37-backoff 1.5 \
+  --show-process
+
+python3 session_flow_observer.py -c can0 \
+  --baseline-window 1 \
+  --observe-window 2 \
+  --observe-exclude-diag \
+  --show-payload-samples \
+  --json-log session_02.json
+
+
